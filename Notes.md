@@ -1,0 +1,1 @@
+Block 14, plots 29-42 have 10 Madia seeds. Everything seeded after this point also has 10 Madia seeds/subplot. 
