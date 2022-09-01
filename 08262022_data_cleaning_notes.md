@@ -1,14 +1,21 @@
-## Processing Data Cleaning
+## Data Cleaning
 
-Common changes: 
+### Processing Data Notes
+* trifolium subexperiment phytos are still in a dataframe.
 * standardizing capitalization of phyto.uniques to all caps
 * standardizing capitalization of 'complete?' column to all caps
 * standardizing capitalization of scale.ID column to all caps
-* currently filtering out incomplete samples and missing phytos
+* filter out incomplete samples and missing phytos
 * removing empty, unused columns (such as biomass.no.seed.g)
 * changing the column names of: 
 * * unique -> unique.ID
 * * 'complete?' -> complete.sample
+* unique column missing all values or some values.
+* scales A & E have different number of decimal places; need to round to just 3 decimal places.
+* Add a column for treatment: treatment = "C" or "D"
 
-Current Issues: 
-* Scale A and Scale E have different decimal places. E goes to 3 digits and A goes to 4. Since both scales were used for the same species, how will we reconcile this difference -- can we just round numbers from scale A to 3 digits?
+### Collections Data Notes
+* standardizing capitalization of phyto.uniques to all caps
+* changing the column names of: 
+* * unique -> unique.ID
+* Change all control bkgrd.n.indiv values to NA (some are 0)
