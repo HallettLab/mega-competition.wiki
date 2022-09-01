@@ -19,3 +19,4 @@
 * changing the column names of: 
 * * unique -> unique.ID
 * Change all control bkgrd.n.indiv values to NA (some are 0)
+* Check that phyto numbers match up
