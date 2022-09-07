@@ -1,5 +1,7 @@
 ## Data Cleaning
 
+Need to decide what & when to put everything in terms of per-capita!!!
+
 ### Processing Data Notes
 * trifolium subexperiment phytos are still in a dataframe.
 * standardizing capitalization of phyto.uniques to all caps
@@ -11,7 +13,7 @@
 * * unique -> unique.ID
 * * 'complete?' -> complete.sample
 * unique column missing all values or some values.
-* scales A & E have different number of decimal places; need to round to just 3 decimal places.
+*** scales A & E have different number of decimal places; need to round to just 3 decimal places.**
 * Add a column for treatment: treatment = "C" or "D"
 
 ### Collections Data Notes
