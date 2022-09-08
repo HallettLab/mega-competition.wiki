@@ -21,6 +21,7 @@ Need to decide what & when to put everything in terms of per-capita!!!
 * changing the column names of: 
 * * unique -> unique.ID
 * Change all control bkgrd.n.indiv values to NA (some are 0)
+* Fill in the neighborhood column - some values are not filled in, especially phyto.uniques. 
 
 ### Merging the two: 
 * Check that phyto numbers match up
