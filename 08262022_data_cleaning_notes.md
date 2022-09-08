@@ -25,3 +25,6 @@ Need to decide what & when to put everything in terms of per-capita!!!
 
 ### Merging the two: 
 * Check that phyto numbers match up
+
+### Allometric Data Notes
+* add treatment column, or standardize how treatment is represented.
