@@ -29,6 +29,6 @@
 
 ### Using & checking the allometric relationships
 * Make sure to put everything in terms of per-capita!!
-* Check that the distribution of the samples used for allometry is similar to the distribution of all samples. 
+* Check that the distribution of the samples used for allometry is similar to the distribution of all samples. Make sure to do this using, again, PER CAPITA measures.
 * Do drought and control separately. At this point we should make sure we have 20 samples each of drought and control.
 * Check the range of the allometric relationship - does it cover the range that the samples cover?
