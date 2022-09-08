@@ -1,7 +1,5 @@
 ## Data Cleaning
 
-Need to decide what & when to put everything in terms of per-capita!!!
-
 ### Processing Data Notes
 * trifolium subexperiment phytos are still in a dataframe.
 * standardizing capitalization of phyto.uniques to all caps
@@ -28,3 +26,9 @@ Need to decide what & when to put everything in terms of per-capita!!!
 
 ### Allometric Data Notes
 * add treatment column, or standardize how treatment is represented.
+
+### Using & checking the allometric relationships
+* Make sure to put everything in terms of per-capita!!
+* Check that the distribution of the samples used for allometry is similar to the distribution of all samples. 
+* Do drought and control separately. At this point we should make sure we have 20 samples each of drought and control.
+* Check the range of the allometric relationship - does it cover the range that the samples cover?
