@@ -26,6 +26,7 @@
 
 ### Allometric Data Notes
 * add treatment column, or standardize how treatment is represented.
+* Round to the 3rd decimal place for samples that were processed using scale A
 
 ### Using & checking the allometric relationships
 * Make sure to put everything in terms of per-capita!!
