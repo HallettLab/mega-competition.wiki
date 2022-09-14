@@ -1,17 +1,19 @@
-## Data Cleaning
+# Data Cleaning Checklist
 
-### Processing Data Notes
-* trifolium subexperiment phytos are still in a dataframe.
-* standardizing capitalization of phyto.uniques to all caps
-* standardizing capitalization of 'complete?' column to all caps
-* standardizing capitalization of scale.ID column to all caps
-* filter out incomplete samples and missing phytos
-* removing empty, unused columns (such as biomass.no.seed.g)
-* changing the column names of: 
+## Processing Data
+* For BRHO, PLER, THIR, and TWIL: trifolium subexperiment phytos are still in the data frame, remove these.
+* Standardize capitalization of **phyto.unique** column to all caps.
+* Standardize capitalization of **'complete?'** column to all caps
+* Standardize capitalization of **scale.ID** column to all caps
+* Filter out missing phytos and incomplete samples
+* * Add these to data cleaning notes spreadsheet
+* * Also remove samples where **'complete?'** column is empty. Physically check these samples before adding back in.
+* Remove empty, unused columns (such as biomass.no.seed.g)
+* Change the names of the following columns: 
 * * unique -> unique.ID
 * * 'complete?' -> complete.sample
 * unique column missing all values or some values.
-*** scales A & E have different number of decimal places; need to round to just 3 decimal places.**
+* If both scales A & E were used, round the weights to 3 decimal places
 * Add a column for treatment: treatment = "C" or "D"
 
 ### Collections Data Notes
