@@ -42,5 +42,5 @@
 
 # Questions
 * Do we want to calculate the seed output all in one manner? i.e. for samples that have seeds counted but not the allometric characteristic measured, should we go back and measure the allometric characteristic? This might ensure that we consistently measure seed output on samples
-
+* How are we planning to handle veg phytos?
 
