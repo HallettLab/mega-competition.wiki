@@ -17,13 +17,17 @@
 * Add a column for treatment: treatment = "C" or "D"
 
 ### Collections Data Notes
-* standardizing capitalization of phyto.uniques to all caps
+* Standardize capitalization of phyto.uniques to all caps
+* Remove VIVI backgrounds
+* Filter for phyto.n.indiv > 0 
+* ERBO backgrounds can sometimes be used as controls. Rather than filtering ERBO bgs out, use the phyto.n.indiv > 0 and this should prevent loss of ERBO used for controls.
 * changing the column names of: 
 * * unique -> unique.ID
 * Change all control bkgrd.n.indiv values to NA (some are 0)
 * Fill in the neighborhood column - some values are not filled in, especially phyto.uniques. 
 
 ### Merging the two: 
+* Use antijoin to check which rows are not shared between the cleaned processing data and the censusing data. Make sure this aligns with the samples that were removed for a reason (i.e. incomplete) and that we are not missing any samples that we think should be processed
 * Check that phyto numbers match up
 
 ### Allometric Data Notes
