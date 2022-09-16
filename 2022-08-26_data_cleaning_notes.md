@@ -35,6 +35,7 @@
 * Spaces in phyto.uniques are causing lots of merge problems too.
 
 ### Merging the two: 
+* Watch out for duplicate values (found 1 in processing data that had duplicated ID info (block, plot, sub, bkgrd, dens, phyto, phyto.unique)) 
 * unique column missing all values or some values.
 * Use antijoin to check which rows are not shared between the cleaned processing data and the censusing data. Make sure this aligns with the samples that were removed for a reason (i.e. incomplete) and that we are not missing any samples that we think should be processed
 * Check that phyto numbers match up
