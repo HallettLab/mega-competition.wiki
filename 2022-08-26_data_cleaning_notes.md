@@ -32,6 +32,7 @@
 * Fill in the neighborhood column - some values are not filled in, especially phyto.uniques.
 * Check for spaces in the bkgrd and phyto columns. These are currently kicking up a lot of issues with merging collections and processing data.
 * Change all control bkgrd.n.indiv values to NA (some are 0)
+* Spaces in phyto.uniques are causing lots of merge problems too.
 
 ### Merging the two: 
 * unique column missing all values or some values.
