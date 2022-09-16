@@ -1,21 +1,27 @@
 # Data Cleaning Checklist
 
 ## Processing Data
-* For BRHO, PLER, THIR, and TWIL: trifolium subexperiment phytos are still in the data frame, remove these.
+### Round 1
+* Add a treatment column with D for drought and C for control
 * Standardize capitalization of **phyto.unique** column to all caps.
 * Standardize capitalization of **'complete?'** column to all caps
 * Standardize capitalization of **scale.ID** column to all caps
-* Filter out missing phytos and incomplete samples
-* * Add these to data cleaning notes spreadsheet
-* * Also remove samples where **'complete?'** column is empty. Physically check these samples before adding back in.
-* Remove empty, unused columns (such as biomass.no.seed.g)
+* Remove plot numbers above 42 (gets rid of trifolium subexperiment phytos for BRHO, PLER, THIR, and TWIL)
+* Standardize the columns present by adding any not in the data frame or standardizing naming
 * Change the names of the following columns: 
 * * unique -> unique.ID
 * * 'complete?' -> complete.sample
-* unique column missing all values or some values.
-* If both scales A & E were used, round the weights to 3 decimal places
-* Add a column for treatment: treatment = "C" or "D"
+* Final columns present in this round: 
+* * treatment, block, plot, sub, bkgrd, dens, phyto, phyto.n.indiv, phyto.unique, complete.sample, total.biomass.g, biomass.no.seed.g, inflor.g, seed.num, flower.num, total.stem.length.mm, empty.flower.num, pod.num, glume.num, seeds.present, scale.ID, process.notes, census.notes, unique.ID
 
+### Round 2 
+* Filter out missing phytos and incomplete samples
+* * Add these to data cleaning notes spreadsheet
+* * Also remove samples where **'complete?'** column is empty. Physically check these samples before adding back in.
+* If both scales A & E were used, round the weights to 3 decimal places
+
+
+* unique column missing all values or some values.
 ### Collections Data Notes
 * Standardize capitalization of phyto.uniques to all caps
 * Remove VIVI backgrounds
