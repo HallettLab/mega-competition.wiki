@@ -3,6 +3,7 @@ Carmen & Marina
 
 Block 15 was recovered before rain. All other blocks were recovered after receiving rain (could have been about 1.5 inches according to Nikolai).
 All blocks besides 15 were recovered on 10/04/2022.
+Since soil was still moist on recovery, we decided to dry bags at 100F in the drying oven for XX hours to stop germination. Started at 1pm 10/4.
 
 ## Notes
 Block 5: 
