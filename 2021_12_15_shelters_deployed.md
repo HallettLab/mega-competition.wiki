@@ -1,0 +1,1 @@
+Confirming from email records that shelters were deployed for rain events after 12/15/2021.
