@@ -7,4 +7,17 @@ The goal of this wiki is to keep a running tab of field notes & experiment prep 
 * Please make note of what was done, who did it, and how long it took
 
 ## Contributors
-Carmen Ebel, Lauren Hallett, Natalie Kataoka, Marina LaForgia, Loralee Larios, Ashley Shaw
+Carmen Ebel, Lauren Hallett, Marina LaForgia, Loralee Larios, Ashley Shaw
+
+## Field Technicians
+* Jazz Dhillon, Matthew Wilson, Jasmin Albert, Ari Brown, Eva Cediker, Anjum Gujral, Natalie Kataoka, Maisey ___?, Malia (?) ____
+
+## Lab Technicians
+* Julia Albert, Grace Kowalski, Katelyn Wells, Anna Hougardy, Kaiden Wells, Joey Vierra, Larissa Vandehey
+
+## SFREC Crew Assistance
+* Scott, Andrew, Abe -> experiment layout & seeding
+
+## Other?
+* Andrew Muehleisen advised modeling
+* Ashley Shaw advised experiment planning & SFREC site details & assisted with seed collection
