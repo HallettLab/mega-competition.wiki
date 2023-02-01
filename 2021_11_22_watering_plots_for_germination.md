@@ -7,5 +7,5 @@ Need to ask for details on:
 On 11/30/2021: 
 - CE requested watering every 7-10 days until the next rain
 
-On 1/17/2022: 
+On 12/17/2021: 
 - Nikolai confirmed that there were two irrigation events
