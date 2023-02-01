@@ -7,7 +7,7 @@ The goal of this wiki is to keep a running tab of field notes & experiment prep 
 * Please make note of what was done, who did it, and how long it took
 
 ## Contributors
-Carmen Ebel, Lauren Hallett, Marina LaForgia, Loralee Larios, Ashley Shaw
+Carmen Watkins, Lauren Hallett, Marina LaForgia, Loralee Larios, Ashley Shaw
 
 ## Field Technicians
 * Jazz Dhillon, Matthew Wilson, Jasmin Albert, Ari Brown, Eva Cediker, Anjum Gujral, Natalie Kataoka, Maisey ___?, Malia (?) ____
@@ -17,6 +17,8 @@ Carmen Ebel, Lauren Hallett, Marina LaForgia, Loralee Larios, Ashley Shaw
 
 ## SFREC Crew Assistance
 * Scott, Andrew, Abe -> experiment layout & seeding
+* Nikolai -> herbiciding
+* watering
 
 ## Other?
 * Andrew Muehleisen advised modeling
