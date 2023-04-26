@@ -10,10 +10,10 @@ The goal of this wiki is to keep a running tab of field notes & experiment prep 
 Carmen Watkins, Lauren Hallett, Marina LaForgia, Loralee Larios, Ashley Shaw
 
 ## Field Technicians
-* Jazz Dhillon, Matthew Wilson, Jasmin Albert, Ari Brown, Eva Cediker, Anjum Gujral, Natalie Kataoka, Maisey ___?, Malia (?) ____
+* Jazz Dhillon, Matthew Wilson, Jasmin Albert, Ari Brown, Eda Ceviker, Anjum Gujral, Natalie Kataoka, Maisey ___?, Malia (?) ____
 
 ## Lab Technicians
-* Julia Albert, Grace Kowalski, Katelyn Wells, Anna Hougardy, Kaiden Wells, Joey Vierra, Larissa Vandehey
+* Julia Albertson, Grace Kowalski, Katelyn Wells, Anna Hougardy, Kaiden Wells, Joey Vierra, Larissa Vandehey
 
 ## SFREC Crew Assistance
 * Scott, Andrew, Abe -> experiment layout & seeding
