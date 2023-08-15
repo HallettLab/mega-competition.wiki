@@ -42,3 +42,11 @@ Constrained lambda priors of ACAM_D model by sd/16
 ## Posterior file path
 Models/CW/ricker_model/posteriors/lambda_prior_mean/seeds_",i,"_",j,"_posteriors_Ricker_meanLpriors_constrainedby_", k, ".rdata
 Where i = species, j = treatment, and k = the amount the sd was divided by for models that were constrained (50)
+
+# Model Version - 8/15/23 (IP)
+## Notes
+* Constraining the priors was not efficiently correcting issues with the pairs plots- had to constrain so much that it seemed highly unrealistic.
+* Could try new lambda prior distribution - negative binomial rather than poisson as this should fit the seed production data better - suggestion from Malyon Bimler - should have some code to follow soon.
+* Earlier thread to pick back up on from June: 
+* * Modeling exercise: what are the combined effects of precip and competition on lambda? Try a formulation of the Ricker model that includes a beta term for a water effect and an alpha for all the weed species combined and then run with just the control plot (no planted background) data in both precip conditions
+
