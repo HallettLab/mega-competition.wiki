@@ -47,6 +47,7 @@ Where i = species, j = treatment, and k = the amount the sd was divided by for m
 ## Notes
 * Constraining the priors was not efficiently correcting issues with the pairs plots- had to constrain so much that it seemed highly unrealistic.
 * Could try new lambda prior distribution - negative binomial rather than poisson as this should fit the seed production data better - suggestion from Malyon Bimler - should have some code to follow soon.
-* Earlier thread to pick back up on from June: 
+* Earlier threads to pick back up on from June: 
 * * Modeling exercise: what are the combined effects of precip and competition on lambda? Try a formulation of the Ricker model that includes a beta term for a water effect and an alpha for all the weed species combined and then run with just the control plot (no planted background) data in both precip conditions
+* * Test out models with intraspecific facilitation that include a squared term to reduce lambda at a certain density
 
