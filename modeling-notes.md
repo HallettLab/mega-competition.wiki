@@ -51,3 +51,23 @@ Where i = species, j = treatment, and k = the amount the sd was divided by for m
 * * Modeling exercise: what are the combined effects of precip and competition on lambda? Try a formulation of the Ricker model that includes a beta term for a water effect and an alpha for all the weed species combined and then run with just the control plot (no planted background) data in both precip conditions
 * * Test out models with intraspecific facilitation that include a squared term to reduce lambda at a certain density
 
+# Model Version - 8/18/23 (Modeling exercise with precip term, beta)
+## Model type: Ricker, modified with new precip term beta
+
+## Model Inputs
+Lambda priors: normal(mean seed output in control in each treatment, sd of control seed output/50)
+Lambda: bounded between 0-10,000
+Alpha_weeds: unbounded
+Alpha priors: normal(0,1)
+Beta: bounded by -0.999
+Beta priors: normal(0,1); also tried normal (1,1)
+p: precipitation term - 0 or 1
+Fecundity ~ poisson(F_hat)
+Adapt_delta: 0.95
+Max_treedepth: 20
+Thin: 3
+Iterations: 5000
+
+## Notes
+Models ran fine, beta was centered on 0 in all cases. Might be an artifact of modeling precipitation as a binary term?
+Might need to find a way of modeling precipitation differently?
