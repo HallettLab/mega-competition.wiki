@@ -71,3 +71,8 @@ Iterations: 5000
 ## Notes
 Models ran fine, beta was centered on 0 in all cases. Might be an artifact of modeling precipitation as a binary term?
 Might need to find a way of modeling precipitation differently?
+
+# Model Version - 8/29/2023
+Attempting to incorporate random effects and run the model as a negative binomial distribution rather than a poisson. Although I feel that the code is mostly right, it is crashing R to run just one species and precip condition. I will start by incorporating random effects into the poisson model and get this to work. I am considering also lumping all weeds together so that there is one term not 6.
+
+Actually, it seems like this is a known issue in running multi-level models in rstan and might have to do with the version of StanHeaders that is used. Specifically, an older version of StanHeaders might work while the newer one doesn't, allegedly. 
