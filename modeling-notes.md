@@ -99,3 +99,7 @@ Ricker modeled as poisson distribution; code & model recommendations from Lauren
 * Tried removing the lambda_base and lambda_dev and leaving it just as lambda as Lauren thought this could potentially be a problem since lambda is bounded to be a positive value; this didn't do anything
 
 # Model Version 9/5/2023
+Same model as 9/1, tweaking to get rid of the 'Rejecting initial value' errors
+
+## Tweaks: 
+* Adding a lower bound to epsilon in the model parameter section
