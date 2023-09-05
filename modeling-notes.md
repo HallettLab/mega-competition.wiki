@@ -83,4 +83,19 @@ Ricker with fecundity modeled as a negative binomial rather than a poisson distr
 ## Notes: 
 Using the negative binomial model meant adding a term, phi, to account for the overdispersion of the negative binomial distribution
 The models ran, which is a change from trying to run the hierarchical models including random effects. However, the output posterior file is really small (65B) and does not load any data in. So something is going wrong still...
+
+# Model Version - 9/1/2023
+## Model Type: 
+Ricker modeled as poisson distribution; code & model recommendations from Lauren Shoemaker
+
+## Changes
+* Change lambda priors to non-informative; it is NOT okay to use the data you are modeling as your priors (i.e. using mean seed output as the lambda prior); this is double-dipping.
+* Changed data input for interactions - rather than seeds in of background species (a back-calculated value) we use just the stem counts to keep it simpler and not rely on transformations.
+* Modeling both precip conditions together now- data include a treatment column (0 = dry, 1 = wet); the model includes two terms for each parameter influenced by precip, i.e. lambda_base (when dry) and lambda_dev (the amount lambda changes in wet conditions). All the alphas have this as well. Will need to do simple math with the posteriors to get lambda wet (i.e. for each obs drawn from the posterior, lambda dry + lambda_dev = lambda wet).
+* Also added in random effects of block, but did this multiplicatively rather than additively, based on Lauren's advice.
  
+## Notes 
+* this is still not running, keep getting the errors 'Rejecting initial value:', 'Error evaluating the log probability at the initial value' and then 'Exception: poisson_lpmf: Rate parameter[1] is -____ but must be non-negative'; the location of this error in the code shows as the line of the biological model with alpha_taca. This is not a bounded variable... so I'm a bit confused why this is showing up.
+* Tried removing the lambda_base and lambda_dev and leaving it just as lambda as Lauren thought this could potentially be a problem since lambda is bounded to be a positive value; this didn't do anything
+
+# Model Version 9/5/2023
