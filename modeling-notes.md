@@ -102,4 +102,5 @@ Ricker modeled as poisson distribution; code & model recommendations from Lauren
 Same model as 9/1, tweaking to get rid of the 'Rejecting initial value' errors
 
 ## Tweaks: 
-* Adding a lower bound to epsilon in the model parameter section
+* Adding a lower bound to epsilon in the model parameter section and removed the sigma lower bound (based on code from Bowler et al. 2022). Did change where the error was at and slightly changed the error itself 'Exception: lb_free: Lower bounded variable is -______. but must be greater than or equal to 0'
+* Tried removing bounds for both epsilon and sigma - definitely not this, ran into an error 'Exception: gamma_lpdf: Shape parameter is -____, but must be positive finite'; seems like sigma definitely needs the lower bound
