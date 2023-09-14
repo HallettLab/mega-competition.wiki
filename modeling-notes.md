@@ -106,7 +106,7 @@ Same model as 9/1, tweaking to get rid of the 'Rejecting initial value' errors
 * Tried removing bounds for both epsilon and sigma - definitely not this, ran into an error 'Exception: gamma_lpdf: Shape parameter is -____, but must be positive finite'; seems like sigma definitely needs the lower bound
 
 # Model Version: 9/13/2023
-Still trying to get models from Lauren Shoemaker to run. Removed random effects, treatment effects (i.e. lambda_base and lambda_dev), changed priors back to informative (normal distrib rather than gamma). None of these solved the issue. Finally, taking out the germination term and replacing with a constant fixed it... not sure why this was kicking up an issue, but will continue to look into and add pieces of the model back in to see if it keeps working.
+Still trying to get models from Lauren Shoemaker to run. Using only BRHO currently for simplicity. Removed random effects, treatment effects (i.e. lambda_base and lambda_dev), changed priors back to informative (normal distrib rather than gamma). None of these solved the issue. Finally, taking out the germination term and replacing with a constant fixed it... not sure why this was kicking up an issue, but will continue to look into and add pieces of the model back in to see if it keeps working.
 
 ## uninformative lambda prior - added this in and model still ran
 
@@ -130,3 +130,6 @@ didn't run again
 the germination vector is 1s and 0s so this might be why it is not running. Doesn't seem right here...
 Ohh... I use g_i <- as.integer(dat$mean.germ) to create germination data and this apparently turns decimals b/w 1 and 0 to 0. 
 This model runs when data input is changed to g_i <- dat$mean.germ
+
+# Model Version 9/14/2023
+Try out models with the precipitation deviation term for all species with 4 chains each. Then check the diagnostics for these models. 
