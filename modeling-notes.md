@@ -133,3 +133,5 @@ This model runs when data input is changed to g_i <- dat$mean.germ
 
 # Model Version 9/14/2023
 Try out models with the precipitation deviation term for all species with 4 chains each. Then check the diagnostics for these models. 
+Got this to work for BRHO and ANAR. Tried ACAM but took too long. Have avoided doing all species for this reason. 
+For some reason alpha_lomu_dev parameter is not showing up in the posterior distribution
