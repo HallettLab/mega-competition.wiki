@@ -104,3 +104,29 @@ Same model as 9/1, tweaking to get rid of the 'Rejecting initial value' errors
 ## Tweaks: 
 * Adding a lower bound to epsilon in the model parameter section and removed the sigma lower bound (based on code from Bowler et al. 2022). Did change where the error was at and slightly changed the error itself 'Exception: lb_free: Lower bounded variable is -______. but must be greater than or equal to 0'
 * Tried removing bounds for both epsilon and sigma - definitely not this, ran into an error 'Exception: gamma_lpdf: Shape parameter is -____, but must be positive finite'; seems like sigma definitely needs the lower bound
+
+# Model Version: 9/13/2023
+Still trying to get models from Lauren Shoemaker to run. Removed random effects, treatment effects (i.e. lambda_base and lambda_dev), changed priors back to informative (normal distrib rather than gamma). None of these solved the issue. Finally, taking out the germination term and replacing with a constant fixed it... not sure why this was kicking up an issue, but will continue to look into and add pieces of the model back in to see if it keeps working.
+
+## uninformative lambda prior - added this in and model still ran
+
+## adding in random effect of block - back to the previous errors...
+Chain 1: Rejecting initial value:
+Chain 1:   Error evaluating the log probability at the initial value.
+Chain 1: Exception: poisson_lpmf: Rate parameter[267] is -3.71966e-310, but must be nonnegative! (in 'string', line 164, column 2 to column 30)
+Chain 1: 
+Chain 1: Initialization between (-2, 2) failed after 100 attempts. 
+Chain 1:  Try specifying initial values, reducing ranges of constrained values, or reparameterizing the model.
+[1] "Error : Initialization failed."
+[1] "error occurred during calling the sampler; sampling not done"
+
+## remove random effects & try modeling treatments together
+This ran including ONLY lambda_base and lambda_dev
+Trying with the dev terms for all alphas - this is running too
+Tried with 4 chains and this ran
+
+## add germination parameter back in
+didn't run again
+the germination vector is 1s and 0s so this might be why it is not running. Doesn't seem right here...
+Ohh... I use g_i <- as.integer(dat$mean.germ) to create germination data and this apparently turns decimals b/w 1 and 0 to 0. 
+This model runs when data input is changed to g_i <- dat$mean.germ
