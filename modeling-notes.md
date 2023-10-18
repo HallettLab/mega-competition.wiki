@@ -135,3 +135,104 @@ This model runs when data input is changed to g_i <- dat$mean.germ
 Try out models with the precipitation deviation term for all species with 4 chains each. Then check the diagnostics for these models. 
 Got this to work for BRHO and ANAR. Tried ACAM but took too long. Have avoided doing all species for this reason. 
 For some reason alpha_lomu_dev parameter is not showing up in the posterior distribution
+
+# Model Versions Late Sept/Early Oct
+
+Two different ways of specifying priors crashes the R session
+#initials <- list(epsilon=rep(1,N), sigma = .01) ## initials from Bowler
+  #initials1<-list(initials)
+  ## Crashes R session
+
+#list.init <- function(...)list(lambda_base = array(abs(as.numeric(rnorm(1,
+   #                                                                   mean=log(mean(Fecundity))/N,
+                                                                     # sd = abs(log(Fecundity)/N)
+  #))),
+  #dim = 1))
+  ## crashes R session
+
+
+# Model Version 10/12/2023
+* Removed the two precip at once model structure
+* Trying random effects in two different ways: transformed and untransformed
+Non-Transformed
+parameters{
+real<lower=0> epsilon[N_blocks];
+real<lower=0> sigma;
+}
+model{
+sigma ~ gamma(0.001, 0.001);
+epsilon ~ gamma(sigma, sigma)
+}
+
+Transformed
+parameters{
+real<lower=0> epsilon[N_blocks];
+real sigma_0;
+}
+transformed_parameters{
+real<lower=0> sigma;
+sigma = exp(sigma_0);
+}
+model{
+sigma_0 ~ normal(0, 1000);
+epsilon ~ gamma(sigma, sigma)
+}
+
+I have been printing the epsilon values in both cases. The non-transformed scenario has really large negative numbers, like -711.923 or -526.261 that crop up and I am guessing cause the error that I have been experiencing. 
+
+The transformed scenario has epsilon values that are mostly very close to 0 but still positive but some of these are 0's. This is probably what causes the errors for these models in this situation.
+
+# Model version 10/18/2023
+Trying to get the random effects to work still.
+
+## Un-Transformed 
+Model initials: 
+initials <- list(lambda_base=100,
+                 epsilon=1,
+                 sigma= 1)
+Model species: BRHO
+Chains: 1
+Parameters: 
+* real<lower=0> epsilon[N_blocks];
+* real<lower = 0> sigma;
+* real<lower = 0, upper = 10000> lambda_base;
+Transformed?: No 
+Priors?: 
+* sigma ~ gamma(0.001, 0.001);
+* epsilon ~ gamma(sigma, sigma); // prior for group level random effects
+* lambda_base ~ gamma(0.001, 0.001);
+Problem epsilon values: nan
+Other epsilon values: 2.85431e-56, 9.3087e-312, 2.90334e-307, 1, 9.33814e+252, 1.3252
+
+Tried ACAM, AMME with everything else the same and got a similar error but no printed epsilon values
+
+"Chain 1: Exception: lb_free: Lower bounded variable is -2.37197e-310, but must be greater than or equal to 0 (in 'string', line 38, column 2 to column 34)"
+
+Tried PLER with everything the same and got printed epsilons and the same error
+Epsilon values: 1, 1.52823e+160, 0, 3.34841e-307, 1.44638e-307
+"Chain 1: Exception: lb_free: Lower bounded variable is -3.81903e-270, but must be greater than or equal to 0 (in 'string', line 38, column 2 to column 34)"
+
+## Transformed
+Model initials: 
+initials <- list(lambda_base=100,
+                 epsilon=1,
+                 sigma= 1)
+Model species: PLER
+Chains: 1
+Parameters: 
+* real<lower=0> epsilon[N_blocks];
+* real sigma_0;
+* real<lower = 0, upper = 10000> lambda_base;
+Transformed?: 
+transformed parameters{
+  real<lower = 0> sigma;
+  sigma = exp(sigma_0);
+}
+Priors?: 
+* sigma_0 ~ normal(0, 1000);
+* epsilon ~ gamma(sigma, sigma); // prior for group level random effects
+* lambda_base ~ gamma(0.001, 0.001);
+
+Epsilon values: 1, 9.30957e-312, 0, 9.86901e-309, 1.95227e-312
+
+BRHO, everything else the same. Epsilon values: 0.592365, 7.08682, 9.31017e-312, 1, 
