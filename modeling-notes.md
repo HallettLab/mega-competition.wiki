@@ -236,3 +236,12 @@ Priors?:
 Epsilon values: 1, 9.30957e-312, 0, 9.86901e-309, 1.95227e-312
 
 BRHO, everything else the same. Epsilon values: 0.592365, 7.08682, 9.31017e-312, 1, 
+
+# Model Version 10/26/23
+Discovered the issue with adding random effects was that the block numbers were not sequential. Fixed this by creating a dummy variable for blocks that is sequential. The models now run for BRHO in one precip condition. 
+
+Next steps: model both precip conditions together for alphas, then try adding lambdas if this works. 
+
+I tried everything together yesterday and ran into divergent transitions and errors with the effective sample size, etc. 
+
+I am also adjusting adapt_delta to 0.95 from the default of 0.8. This may help with divergent transitions. Also running the model for 8000 iterations rather than 6000 as some of the errors with ESS said they may be fixed by running the models with more iterations.
