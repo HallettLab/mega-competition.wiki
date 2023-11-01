@@ -303,3 +303,28 @@ Pairs plots:
 * Alpha_base and alpha_dev for each species are correlated with each other; correlations range from -0.5665577 to -0.8751842
 * Epsilon not correlated with alphas
 
+# Model Version 11/01/2023
+## Model description
+Ricker model, with random effects, with precipitation deviation terms for alpha AND lambda.
+
+## Model inputs
+Lambda priors: gamma(0.001, 0.001) uninformative
+Lambda: bounded between 0-10,000
+Alphas: unbounded
+Alpha priors: normal(0,5) uninformative
+Fecundity ~ poisson(F_hat)
+Adapt_delta: 0.95
+Max_treedepth: default
+Thin: 2
+Iterations: 15000
+
+## Outputs & Diagnostics
+All Rhat vals = ___
+n_eff 
+
+Traceplots: 
+* Epsilon, sigma, lambda_base: 
+* All alphas and alpha_devs: 
+
+Pairs plots: 
+
