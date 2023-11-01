@@ -299,4 +299,5 @@ Pairs plots:
 * All epsilon values highly correlated still
 * Sigma not very correlated with epsilons
 * Lambda correlated with epsilons
-
+* Alphas not correlated with each other or with lambda
+* Alpha_base and alpha_dev for each species are correlated with each other
