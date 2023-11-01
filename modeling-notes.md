@@ -296,8 +296,10 @@ Traceplots:
 * All alphas and alpha_devs: all 3 chains well mixed
 
 Pairs plots: 
-* All epsilon values highly correlated still
-* Sigma not very correlated with epsilons
+* All epsilon values highly correlated with each other still
+* Sigma not very correlated with epsilons; also has a left-skewed distribution
 * Lambda correlated with epsilons
 * Alphas not correlated with each other or with lambda
 * Alpha_base and alpha_dev for each species are correlated with each other
+* Epsilon not correlated with alphas
+
