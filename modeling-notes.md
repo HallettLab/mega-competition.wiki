@@ -272,3 +272,31 @@ Pairs plots:
 * All epsilon values highly correlated
 * Sigma not very correlated with epsilons
 
+# Model Version 10/27/2023
+## Model description
+Ricker model, with random effects, with precipitation deviation terms for alpha but NOT lambda.
+
+## Model inputs
+Lambda priors: gamma(0.001, 0.001) uninformative
+Lambda: bounded between 0-10,000
+Alphas: unbounded
+Alpha priors: normal(0,5) uninformative
+Fecundity ~ poisson(F_hat)
+Adapt_delta: 0.95
+Max_treedepth: default
+Thin: 2
+Iterations: 15000
+
+## Outputs & Diagnostics
+All Rhat vals = 1
+n_eff better for epsilons, sigma, and lambda_base (now around 3000 some rather than like 87) - this is something that seems to have been helped by more iterations
+
+Traceplots: 
+* Epsilon, sigma, lambda_base: all 3 chains well mixed
+* All alphas and alpha_devs: all 3 chains well mixed
+
+Pairs plots: 
+* All epsilon values highly correlated still
+* Sigma not very correlated with epsilons
+* Lambda correlated with epsilons
+
