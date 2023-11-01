@@ -300,6 +300,6 @@ Pairs plots:
 * Sigma not very correlated with epsilons; also has a left-skewed distribution
 * Lambda correlated with epsilons
 * Alphas not correlated with each other or with lambda
-* Alpha_base and alpha_dev for each species are correlated with each other
+* Alpha_base and alpha_dev for each species are correlated with each other; correlations range from -0.5665577 to -0.8751842
 * Epsilon not correlated with alphas
 
