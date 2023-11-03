@@ -319,12 +319,13 @@ Thin: 2
 Iterations: 15000
 
 ## Outputs & Diagnostics
-All Rhat vals = ___
-n_eff 
+All Rhat vals = 1
+n_eff: Lambda_dev 657, lowest, others are in 1000s or ~10000
 
 Traceplots: 
-* Epsilon, sigma, lambda_base: 
-* All alphas and alpha_devs: 
+* Epsilon, sigma: all well mixed
+* Lambda_base, lambda_dev: lambda_base well mixed, lambda dev NOT, one chain is very thin
+* All alphas and alpha_devs: all well mixed
 
 Pairs plots: 
 
