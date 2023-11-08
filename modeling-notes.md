@@ -328,4 +328,34 @@ Traceplots:
 * All alphas and alpha_devs: all well mixed
 
 Pairs plots: 
+* strong correlation b/w epsilon 1-6 (drought blocks); strong correlation b/w lambda_base and epsilon 1-6 (makes sense as lambda_base is lambda in drought). Some correlation b/w lambda_dev and all epsilons, but not nearly as strong. 
+* epsilon 7-11 very correlated with themselves.
+* no correlation b/w lambdas and alphas; some moderate correlation b/w alpha_base and alpha_dev
+* no correlation b/w alphas and epsilons/sigma
+
+# Model Version 11/08/2023
+## Model description
+Ricker model, with random effects, with precipitation deviation terms for alpha AND lambda. Precip base and deviation terms are included in the exponent, i.e. exp((lambda_base + lambda_dev*trt[i]) - alphas)
+
+## Model inputs
+Lambda priors: gamma(0.001, 0.001) uninformative
+Lambda: bounded between 0-10,000
+Alphas: unbounded
+Alpha priors: normal(0,5) uninformative
+Fecundity ~ poisson(F_hat)
+Adapt_delta: 0.99  ## adjusted this up as there was still 1 divergent transition in the 11/01 model
+Max_treedepth: 15 ## adjusted this up as there were 1697 transitions that exceeded the max treedepth
+Thin: 2
+Iterations: 15000
+
+## Outputs & Diagnostics
+All Rhat vals = 
+n_eff: 
+
+Traceplots: 
+* Epsilon, sigma:
+* Lambda_base, lambda_dev: 
+* All alphas and alpha_devs: 
+
+Pairs plots: 
 
