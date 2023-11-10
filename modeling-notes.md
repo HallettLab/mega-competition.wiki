@@ -356,6 +356,7 @@ Chain 1:   Log probability evaluates to log(0), i.e. negative infinity.
 # Model Version 11/08/2023 take 2
 ## Model description
 Ricker model, with random effects, with precipitation deviation terms for alpha AND lambda. Precip base and deviation terms are NOT included in the exponent as this ran into some issue and couldn't sample
+stopped running this to run the take 3 version instead
 
 ## Model inputs
 Lambda priors: gamma(0.001, 0.001) uninformative
@@ -379,3 +380,30 @@ Traceplots:
 
 Pairs plots: 
 
+
+# Model Version 11/08/2023 take 3
+## Model description
+Ricker model, with random effects, with NO precipitation deviation terms for alpha or lambda, just base terms
+
+## Model inputs
+Lambda priors: gamma(0.001, 0.001) uninformative
+Lambda: bounded between 0-10,000
+Alphas: unbounded
+Alpha priors: normal(0,5) uninformative
+Fecundity ~ poisson(F_hat)
+Adapt_delta: 0.95  
+Max_treedepth: default
+Thin: 2
+Iterations: 6000
+
+## Outputs & Diagnostics
+All Rhat vals = 1
+n_eff: in the 500's for epsilon values and in the 3000-4000's for lambda & alphas
+
+Traceplots: 
+* Epsilon, sigma: epsilons are slightly less 'fuzzy' than they should be - one chain mixed okay but not perfectly
+* Lambda_base: not perfectly mixed, probably need more iterations 
+* All alphas: well mixed 
+
+Pairs plots: 
+epsilon, sigma, lambda - all tightly correlated. 
