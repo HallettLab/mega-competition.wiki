@@ -1,3 +1,166 @@
+# Modeling Notes to go along with diagnostic plots. Put the newest entry at the top of the page.
+
+# Model Version 11/27/2023
+## Species 
+GITR
+### Model description
+Ricker model, with random effects, with precipitation deviation terms for alpha AND lambda. Precip base and deviation terms are included in the exponent, i.e. exp((lambda_base + lambda_dev*trt[i]) - alphas)
+### Model inputs
+Lambda priors: gamma(0.001, 0.001) uninformative
+Lambda: bounded between 0-10,000
+Alphas: unbounded
+Alpha priors: normal(0,5) uninformative
+Fecundity ~ poisson(F_hat)
+Adapt_delta: 0.99  
+Max_treedepth: 15 
+Thin: 2
+Iterations: 10000
+### Outputs & Diagnostics
+Rhat vals: 
+n_eff:
+Traceplots: 
+* Epsilon, sigma: 
+* Lambda_base, lambda_dev:
+* All alphas and alpha_devs: 
+Pairs plots:
+* epsilons
+* lambda_dev
+* alphas 
+
+
+## Species 
+MICA
+### Model description
+Ricker model, with random effects, with precipitation deviation terms for alpha AND lambda. Precip base and deviation terms are included in the exponent, i.e. exp((lambda_base + lambda_dev*trt[i]) - alphas)
+### Model inputs
+Lambda priors: gamma(0.001, 0.001) uninformative
+Lambda: bounded between 0-10,000
+Alphas: unbounded
+Alpha priors: normal(0,5) uninformative
+Fecundity ~ poisson(F_hat)
+Adapt_delta: 0.99  
+Max_treedepth: 15 
+Thin: 2
+Iterations: 15000
+### Outputs & Diagnostics
+Rhat vals: 
+n_eff:
+Traceplots: 
+* Epsilon, sigma: 
+* Lambda_base, lambda_dev:
+* All alphas and alpha_devs: 
+Pairs plots:
+* epsilons
+* lambda_dev
+* alphas 
+
+## Species 
+PLER
+### Model description
+Ricker model, with random effects, with precipitation deviation terms for alpha AND lambda. Precip base and deviation terms are included in the exponent, i.e. exp((lambda_base + lambda_dev*trt[i]) - alphas)
+### Model inputs
+Lambda priors: gamma(0.001, 0.001) uninformative
+Lambda: bounded between 0-10,000
+Alphas: unbounded
+Alpha priors: normal(0,5) uninformative
+Fecundity ~ poisson(F_hat)
+Adapt_delta: 0.99  
+Max_treedepth: 15 
+Thin: 2
+Iterations: 15000
+### Outputs & Diagnostics
+Rhat vals: all over the place from 1.08 to 280 something 
+n_eff: 2 or 3 for almost everything except a few epsilon values
+Traceplots: 
+* Epsilon, sigma: one chain didn't mix well, pretty much just a straight line (so maybe not exploring parameter space?).
+* Lambda_base, lambda_dev: lambda_base - one chain did NOT mix well at all, much higher; lambda dev mixed well
+* All alphas and alpha_devs: One chain consistently far off from the other 2
+Pairs plots:
+* epsilons - very correlated with each other; 
+* lambda_dev - somewhat correlated with epsilons; lambda_base - just looks weird probably reflecting how one chain didn't mix.
+* alphas - look very weird, again reflecting unmixed chain probably
+
+
+# Model Version 11/08/2023
+## Model description
+Ricker model, with random effects, with precipitation deviation terms for alpha AND lambda. Precip base and deviation terms are included in the exponent, i.e. exp((lambda_base + lambda_dev*trt[i]) - alphas)
+
+## Model inputs
+Lambda priors: gamma(0.001, 0.001) uninformative
+Lambda: bounded between 0-10,000
+Alphas: unbounded
+Alpha priors: normal(0,5) uninformative
+Fecundity ~ poisson(F_hat)
+Adapt_delta: 0.99  ## adjusted this up as there was still 1 divergent transition in the 11/01 model
+Max_treedepth: 15 ## adjusted this up as there were 1697 transitions that exceeded the max treedepth
+Thin: 2
+Iterations: 15000
+
+## didn't run: 
+Chain 1:   Stan can't start sampling from this initial value.
+Chain 1: Rejecting initial value:
+Chain 1:   Log probability evaluates to log(0), i.e. negative infinity.
+
+# Model Version 11/08/2023 take 2
+## Model description
+Ricker model, with random effects, with precipitation deviation terms for alpha AND lambda. Precip base and deviation terms are NOT included in the exponent as this ran into some issue and couldn't sample
+stopped running this to run the take 3 version instead
+
+## Model inputs
+Lambda priors: gamma(0.001, 0.001) uninformative
+Lambda: bounded between 0-10,000
+Alphas: unbounded
+Alpha priors: normal(0,5) uninformative
+Fecundity ~ poisson(F_hat)
+Adapt_delta: 0.99  ## adjusted this up as there was still 1 divergent transition in the 11/01 model
+Max_treedepth: 15 ## adjusted this up as there were 1697 transitions that exceeded the max treedepth
+Thin: 2
+Iterations: 15000
+
+## Outputs & Diagnostics
+All Rhat vals = 
+n_eff: 
+
+Traceplots: 
+* Epsilon, sigma:
+* Lambda_base, lambda_dev: 
+* All alphas and alpha_devs: 
+
+Pairs plots: 
+
+
+# Model Version 11/08/2023 take 3
+## Model description
+Ricker model, with random effects, with NO precipitation deviation terms for alpha or lambda, just base terms
+
+## Model inputs
+Lambda priors: gamma(0.001, 0.001) uninformative
+Lambda: bounded between 0-10,000
+Alphas: unbounded
+Alpha priors: normal(0,5) uninformative
+Fecundity ~ poisson(F_hat)
+Adapt_delta: 0.95  
+Max_treedepth: default
+Thin: 2
+Iterations: 6000
+
+## Outputs & Diagnostics
+All Rhat vals = 1
+n_eff: in the 500's for epsilon values and in the 3000-4000's for lambda & alphas
+
+Traceplots: 
+* Epsilon, sigma: epsilons are slightly less 'fuzzy' than they should be - one chain mixed okay but not perfectly
+* Lambda_base: not perfectly mixed, probably need more iterations 
+* All alphas: well mixed 
+
+Pairs plots: 
+epsilon, sigma, lambda - all tightly correlated. 
+
+
+
+
+
+
 # Model version 6/6/2023
 ## Model type
 Ricker - due to finding many facilitative alpha parameters in both BH and Ricker models
@@ -333,77 +496,4 @@ Pairs plots:
 * no correlation b/w lambdas and alphas; some moderate correlation b/w alpha_base and alpha_dev
 * no correlation b/w alphas and epsilons/sigma
 
-# Model Version 11/08/2023
-## Model description
-Ricker model, with random effects, with precipitation deviation terms for alpha AND lambda. Precip base and deviation terms are included in the exponent, i.e. exp((lambda_base + lambda_dev*trt[i]) - alphas)
 
-## Model inputs
-Lambda priors: gamma(0.001, 0.001) uninformative
-Lambda: bounded between 0-10,000
-Alphas: unbounded
-Alpha priors: normal(0,5) uninformative
-Fecundity ~ poisson(F_hat)
-Adapt_delta: 0.99  ## adjusted this up as there was still 1 divergent transition in the 11/01 model
-Max_treedepth: 15 ## adjusted this up as there were 1697 transitions that exceeded the max treedepth
-Thin: 2
-Iterations: 15000
-
-## didn't run: 
-Chain 1:   Stan can't start sampling from this initial value.
-Chain 1: Rejecting initial value:
-Chain 1:   Log probability evaluates to log(0), i.e. negative infinity.
-
-# Model Version 11/08/2023 take 2
-## Model description
-Ricker model, with random effects, with precipitation deviation terms for alpha AND lambda. Precip base and deviation terms are NOT included in the exponent as this ran into some issue and couldn't sample
-stopped running this to run the take 3 version instead
-
-## Model inputs
-Lambda priors: gamma(0.001, 0.001) uninformative
-Lambda: bounded between 0-10,000
-Alphas: unbounded
-Alpha priors: normal(0,5) uninformative
-Fecundity ~ poisson(F_hat)
-Adapt_delta: 0.99  ## adjusted this up as there was still 1 divergent transition in the 11/01 model
-Max_treedepth: 15 ## adjusted this up as there were 1697 transitions that exceeded the max treedepth
-Thin: 2
-Iterations: 15000
-
-## Outputs & Diagnostics
-All Rhat vals = 
-n_eff: 
-
-Traceplots: 
-* Epsilon, sigma:
-* Lambda_base, lambda_dev: 
-* All alphas and alpha_devs: 
-
-Pairs plots: 
-
-
-# Model Version 11/08/2023 take 3
-## Model description
-Ricker model, with random effects, with NO precipitation deviation terms for alpha or lambda, just base terms
-
-## Model inputs
-Lambda priors: gamma(0.001, 0.001) uninformative
-Lambda: bounded between 0-10,000
-Alphas: unbounded
-Alpha priors: normal(0,5) uninformative
-Fecundity ~ poisson(F_hat)
-Adapt_delta: 0.95  
-Max_treedepth: default
-Thin: 2
-Iterations: 6000
-
-## Outputs & Diagnostics
-All Rhat vals = 1
-n_eff: in the 500's for epsilon values and in the 3000-4000's for lambda & alphas
-
-Traceplots: 
-* Epsilon, sigma: epsilons are slightly less 'fuzzy' than they should be - one chain mixed okay but not perfectly
-* Lambda_base: not perfectly mixed, probably need more iterations 
-* All alphas: well mixed 
-
-Pairs plots: 
-epsilon, sigma, lambda - all tightly correlated. 
