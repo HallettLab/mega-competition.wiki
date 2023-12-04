@@ -20,6 +20,10 @@ Carmen Watkins, Lauren Hallett, Marina LaForgia, Loralee Larios, Ashley Shaw
 * Nikolai -> herbiciding
 * watering
 
+## Modeling
+* Andrew Muehleisen initially advised
+* Lauren Shoemaker - lots of advice & trouble shooting
+* Peter Ralph met for troubleshooting
+
 ## Other?
-* Andrew Muehleisen advised modeling
 * Ashley Shaw advised experiment planning & SFREC site details & assisted with seed collection
