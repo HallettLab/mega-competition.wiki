@@ -1,5 +1,24 @@
 # Modeling Notes to go along with diagnostic plots. Put the newest entry at the top of the page.
 
+# Model Versions 12/04/2023 & 12/06/2023
+##** BRHO: **correlations b/w epsilons are much better; still a bit of weird correlation b/w epsilons and lambdas, but points are a little more spread out
+* Ricker model, with random effects, with precipitation deviation terms for alpha AND lambda. 
+* Lambda priors: exp(0.001) 
+* Lambda: bounded between 0-10,000
+* Sigma: sigma ~ gamma(1, 1);
+* epsilon ~ gamma(sigma, sigma)
+* Alphas: unbounded
+* Alpha priors: normal(0,5) uninformative
+* Fecundity ~ neg_binomial_2(F_hat)
+* Adapt_delta: 0.9
+* Max_treedepth: 10
+* Thin: 2
+* Iterations: 3000
+## **GITR** fit with no warnings; correlations b/w epsilons are much better; still a bit of weird correlation b/w epsilons and lambdas, but points are a little more spread out
+* Model inputs, same as BRHO
+## **ACAM **
+* Lambda priors differed from BRHO & GITR models: exp(0.009)
+
 # Model Version 11/27/2023
 ## Species 
 GITR
